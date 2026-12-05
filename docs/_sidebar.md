@@ -21,6 +21,7 @@
   * [平台功能总览](./microservices)
   * [平台更新与维护](./deployment)
   * [平台与个人设置](./platform-settings)
+  * [更新日志](../CHANGELOG)
 * **附录**
   * [计费规则](./appendix)
 * **下载**
