@@ -22,8 +22,8 @@ Hi168 是一站式云计算服务平台，集成云端应用部署、对象存�
 | 我是… | 建议先看 |
 | --- | --- |
 | **学生** | [在线学习](./online-learning.md)（课程 / 直播 / 我的班级 / 课堂签到 / 在线判题 / 我的证书）、[社区交流](./community.md)、[消息中心](./chat.md)、[费用中心](./platform-settings.md#三费用中心) |
-| **教师** | [教学管理](./teaching-management.md)（课程制作 / 教务管理 / 考试与成绩分析 / 班级签到 / 证书颁发 / OJ 题目管理）、[在线学习](./online-learning.md)、[消息中心](./chat.md) |
-| **教务 / 管理员** | [教学管理](./teaching-management.md)、[组织管理](./organization.md)、[平台与个人设置](./platform-settings.md)、[社区交流](./community.md)（举报审核） |
+| **教师** | [教学管理](./teaching-management.md)（课程制作 / 教务管理 / 考试与成绩分析 / 班级签到 / 证书颁发）、[在线学习](./online-learning.md)、[消息中心](./chat.md) |
+| **教务 / 管理员** | [教学管理](./teaching-management.md)（含 OJ 题目管理）、[组织管理](./organization.md)、[平台与个人设置](./platform-settings.md)、[社区交流](./community.md)（举报审核） |
 | **所有用户** | [应用服务](./application-services.md)、[存储管理](./storage.md)、[拓扑管理](./topology.md)、[AI Playground](./ai-playground.md)、[Notebook](./notebook.md)、[社区交流](./community.md)、[消息中心](./chat.md)、[费用中心](./platform-settings.md#三费用中心) |
 
 ---
@@ -41,7 +41,7 @@ Hi168 是一站式云计算服务平台，集成云端应用部署、对象存�
 | [Notebook](./notebook.md) | 交互式编程环境的创建、运行与管理 |
 | [模型数据集](./dataset-model.md) | AI 模型与数据集的创建、上传、检索、发布与第三方导入 |
 | [在线学习](./online-learning.md) | **学生视角**：课程浏览与加入、课程播放、直播教学、我的班级、课堂签到、在线判题、我的证书 |
-| [教学管理](./teaching-management.md) | **教师 / 教务视角**：课程制作、教务管理（班级 / 学生）、考试与成绩分析、班级签到、证书颁发、OJ 题目管理、求职就业 |
+| [教学管理](./teaching-management.md) | **教师 / 教务视角**：课程制作、教务管理（班级 / 学生）、考试与成绩分析、班级签到、证书颁发、OJ 题目管理（管理员）、求职就业 |
 | [共创中心](./co-creation.md) | 数据看板、客户管理、业绩管理、余额消耗 |
 | [社区交流](./community.md) | 论坛、讨论、社区广场、发帖配图、积分等级与排行榜、举报与审核、互动通知 |
 | [消息中心](./chat.md) | 私聊、群聊、图片与文件消息、离线通知、@ 提醒、通知跳转会话 |
