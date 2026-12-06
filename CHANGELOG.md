@@ -10,6 +10,7 @@
 
 ### 2026-12-06
 
+- **帮助中心新增「学校新增功能」使用说明**：新增 7 篇面向教师/管理员/学生的操作文档 —— [考试能力画像](./docs/school-exam-profile.md)、[班级签到考勤](./docs/school-attendance.md)、[证书颁发与验真](./docs/school-certificate.md)、[校内支付与余额](./docs/school-payment.md)、[社区新增功能](./docs/school-community.md)、[即时通信](./docs/school-chat.md)、[在线判题 OJ](./docs/school-oj.md)；帮助站侧栏同步新增「学校新增功能」分组。
 - **对象存储（MinIO）**：平台文件上传/下载后端确认可用。`oss_configs.s3.endpoint` 统一为集群内可达地址 `http://10.10.10.64:9000`（不再依赖可变的学校上联地址）；停用对 MinIO 无意义的 Ceph 流量对账（`traffic_sync_enabled=false`）。图片上传经 `POST /api/v2/upload/image` 落入桶 `nexus-uploads`，读取经 `/api/v2/uploads/*` 返回 200。
 - **数据库备份**：新增每日 03:00（Asia/Shanghai）`pg_dump` 定时任务 `pg-backup-nightly`，输出到 104 NFS（PVC `pg-backup-nfs`，底层 `/srv/nfs/ai-course/`），保留 7 天；已完成一次手动备份与临时库恢复演练（850 张表、关键行数一致）。
 - **网关跨域（CORS）**：设置 `NEXUS_CORS_ORIGINS`，包含校内入口 `http://192.168.3.56`、内部入口 `http://10.10.10.59` 及预留域名 `http://shandong1.hi168.com`。
