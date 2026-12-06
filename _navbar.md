@@ -1,2 +1,1 @@
 - [首页](home)
-- [更新日志](CHANGELOG)

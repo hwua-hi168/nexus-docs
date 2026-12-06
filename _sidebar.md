@@ -22,7 +22,6 @@
   * [平台功能总览](./docs/microservices)
   * [平台更新与维护](./docs/deployment)
   * [平台与个人设置](./docs/platform-settings)
-  * [更新日志](./CHANGELOG)
 * **附录**
   * [计费规则](./docs/appendix)
 * **下载**
