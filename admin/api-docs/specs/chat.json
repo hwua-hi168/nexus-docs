@@ -1,0 +1,5597 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "山东工程职业技术大学 · Hi168 Chat（即时通讯）",
+    "description": "由 api-docs-portal 从运行时路由、网关源码与 Go 源码静态生成；覆盖 chat 全部接口。",
+    "version": "2026-12-06",
+    "x-service": "chat",
+    "x-completeness": {
+      "complete": true,
+      "operations": 3595,
+      "body_generic": 1172,
+      "body_inferred": 1972,
+      "with_security": 2769,
+      "public": 809,
+      "multipart": 7,
+      "merged_duplicate_paths": 1
+    },
+    "license": {
+      "name": "HWUA Private License",
+      "url": "https://www.hi168.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://192.168.3.56",
+      "description": "学校环境入口（PVE 上联）"
+    }
+  ],
+  "tags": [
+    {
+      "name": "chat · 其他",
+      "description": "Hi168 Chat（即时通讯） / chat · 其他"
+    },
+    {
+      "name": "chat · 消息",
+      "description": "Hi168 Chat（即时通讯） / chat · 消息"
+    },
+    {
+      "name": "hub · 其他",
+      "description": "Hi168 Chat（即时通讯） / hub · 其他"
+    }
+  ],
+  "security": [],
+  "paths": {
+    "/api/v2/chat/admin/ai-config": {
+      "get": {
+        "tags": [
+          "chat · 消息"
+        ],
+        "summary": "消息 - 获取 AI 配置",
+        "description": "返回全部聊天 AI 配置项及按 category 分组的结果。\n\n服务：chat；原始注册路径：/api/v2/chat/admin/ai-config",
+        "operationId": "get_api_v2_chat_admin_ai_config",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "configs"
+                  ],
+                  "properties": {
+                    "configs": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "category": {
+                            "type": "string"
+                          },
+                          "key": {
+                            "type": "string"
+                          },
+                          "value": {
+                            "type": "string"
+                          },
+                          "label": {
+                            "type": "string"
+                          },
+                          "input_type": {
+                            "type": "string"
+                          },
+                          "options": {
+                            "type": "string"
+                          },
+                          "remark": {
+                            "type": "string"
+                          },
+                          "sort_order": {
+                            "type": "integer"
+                          },
+                          "updated_at": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "grouped": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer"
+                            },
+                            "category": {
+                              "type": "string"
+                            },
+                            "key": {
+                              "type": "string"
+                            },
+                            "value": {
+                              "type": "string"
+                            },
+                            "label": {
+                              "type": "string"
+                            },
+                            "input_type": {
+                              "type": "string"
+                            },
+                            "options": {
+                              "type": "string"
+                            },
+                            "remark": {
+                              "type": "string"
+                            },
+                            "sort_order": {
+                              "type": "integer"
+                            },
+                            "updated_at": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未登录或会话已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          }
+        },
+        "x-nexus-service": "chat",
+        "x-nexus-handler": "",
+        "x-auth": "auth",
+        "x-gateway-exposed": true,
+        "x-gateway-paths": [
+          "/api/v2/chat/{path}"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-completeness": "complete",
+        "x-llm-confidence": "high",
+        "x-llm-evidence": "chat.go:624 c.JSON gin.H{configs,grouped}（ChatAIConfig: hi168-common/pkg/models/chat.go:163）",
+        "x-response-envelope": "raw"
+      },
+      "post": {
+        "tags": [
+          "chat · 消息"
+        ],
+        "summary": "消息 - 保存 AI 配置",
+        "description": "批量写入聊天 AI 配置项并热重载到 Bot。\n\n服务：chat；原始注册路径：/api/v2/chat/admin/ai-config",
+        "operationId": "post_api_v2_chat_admin_ai_config",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "message"
+                  ],
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未登录或会话已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          }
+        },
+        "x-nexus-service": "chat",
+        "x-nexus-handler": "",
+        "x-auth": "auth",
+        "x-gateway-exposed": true,
+        "x-gateway-paths": [
+          "/api/v2/chat/{path}"
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "configs": {
+                    "type": "string"
+                  },
+                  "configs.category": {
+                    "type": "string"
+                  },
+                  "configs.key": {
+                    "type": "string"
+                  },
+                  "configs.value": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "x-inferred": true
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-completeness": "complete",
+        "x-llm-confidence": "high",
+        "x-llm-evidence": "chat.go:643 c.JSON gin.H{message:\"ok\"}",
+        "x-response-envelope": "raw"
+      }
+    },
+    "/api/v2/chat/admin/ollama/delete": {
+      "post": {
+        "tags": [
+          "chat · 消息"
+        ],
+        "summary": "消息 - 删除 Ollama 模型",
+        "description": "调用 Ollama /api/delete 删除指定模型；成功后返回 deleted。\n\n服务：chat；原始注册路径：/api/v2/chat/admin/ollama/delete",
+        "operationId": "post_api_v2_chat_admin_ollama_delete",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "message"
+                  ],
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未登录或会话已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          }
+        },
+        "x-nexus-service": "chat",
+        "x-nexus-handler": "",
+        "x-auth": "auth",
+        "x-gateway-exposed": true,
+        "x-gateway-paths": [
+          "/api/v2/chat/{path}"
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "x-inferred": true
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-completeness": "complete",
+        "x-llm-confidence": "high",
+        "x-llm-evidence": "chat.go:773 成功分支 c.JSON gin.H{message:\"deleted\"}；失败代理 Ollama 原始 JSON",
+        "x-response-envelope": "raw"
+      }
+    },
+    "/api/v2/chat/admin/ollama/models": {
+      "get": {
+        "tags": [
+          "chat · 消息"
+        ],
+        "summary": "消息 - Ollama 模型列表",
+        "description": "代理 Ollama /api/tags，原样返回已安装模型列表。\n\n服务：chat；原始注册路径：/api/v2/chat/admin/ollama/models",
+        "operationId": "get_api_v2_chat_admin_ollama_models",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "models": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true
+                      }
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未登录或会话已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          }
+        },
+        "x-nexus-service": "chat",
+        "x-nexus-handler": "",
+        "x-auth": "auth",
+        "x-gateway-exposed": true,
+        "x-gateway-paths": [
+          "/api/v2/chat/{path}"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-completeness": "complete",
+        "x-llm-confidence": "medium",
+        "x-llm-evidence": "chat.go:709 c.Data 代理 Ollama /api/tags，body 为上游原始 JSON",
+        "x-response-envelope": "raw"
+      }
+    },
+    "/api/v2/chat/admin/ollama/pull": {
+      "post": {
+        "tags": [
+          "chat · 消息"
+        ],
+        "summary": "消息 - 拉取 Ollama 模型",
+        "description": "调用 Ollama /api/pull（stream=false）拉取模型，原样返回上游结果。\n\n服务：chat；原始注册路径：/api/v2/chat/admin/ollama/pull",
+        "operationId": "post_api_v2_chat_admin_ollama_pull",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未登录或会话已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          }
+        },
+        "x-nexus-service": "chat",
+        "x-nexus-handler": "",
+        "x-auth": "auth",
+        "x-gateway-exposed": true,
+        "x-gateway-paths": [
+          "/api/v2/chat/{path}"
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "x-inferred": true
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-completeness": "complete",
+        "x-llm-confidence": "medium",
+        "x-llm-evidence": "chat.go:735 c.Data 代理 Ollama /api/pull，body 为上游原始 JSON",
+        "x-response-envelope": "raw"
+      }
+    },
+    "/api/v2/chat/ai/ask": {
+      "post": {
+        "tags": [
+          "chat · 消息"
+        ],
+        "summary": "消息 - AI 问答",
+        "description": "基于 RAG 检索上下文生成 AI 回复。\n\n服务：chat；原始注册路径：/api/v2/chat/ai/ask",
+        "operationId": "post_api_v2_chat_ai_ask",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "answer"
+                  ],
+                  "properties": {
+                    "answer": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未登录或会话已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          }
+        },
+        "x-nexus-service": "chat",
+        "x-nexus-handler": "",
+        "x-auth": "auth",
+        "x-gateway-exposed": true,
+        "x-gateway-paths": [
+          "/api/v2/chat/{path}"
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "question": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "x-inferred": true
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-completeness": "complete",
+        "x-llm-confidence": "high",
+        "x-llm-evidence": "chat_bot.go:666 c.JSON gin.H{answer:reply}",
+        "x-response-envelope": "raw"
+      }
+    },
+    "/api/v2/chat/ai/index": {
+      "post": {
+        "tags": [
+          "chat · 消息"
+        ],
+        "summary": "消息 - AI 文档索引",
+        "description": "将文档切块写入 RAG 索引，可选生成向量。\n\n服务：chat；原始注册路径：/api/v2/chat/ai/index",
+        "operationId": "post_api_v2_chat_ai_index",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "indexed_chunks",
+                    "embedded_chunks",
+                    "vector_enabled"
+                  ],
+                  "properties": {
+                    "indexed_chunks": {
+                      "type": "integer"
+                    },
+                    "embedded_chunks": {
+                      "type": "integer"
+                    },
+                    "vector_enabled": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未登录或会话已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          }
+        },
+        "x-nexus-service": "chat",
+        "x-nexus-handler": "",
+        "x-auth": "auth",
+        "x-gateway-exposed": true,
+        "x-gateway-paths": [
+          "/api/v2/chat/{path}"
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "docs": {
+                    "type": "string"
+                  },
+                  "docs.content": {
+                    "type": "string"
+                  },
+                  "docs.source": {
+                    "type": "string"
+                  },
+                  "docs.title": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "x-inferred": true
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-completeness": "complete",
+        "x-llm-confidence": "high",
+        "x-llm-evidence": "chat_bot.go:696 c.JSON gin.H{indexed_chunks,embedded_chunks,vector_enabled}",
+        "x-response-envelope": "raw"
+      }
+    },
+    "/api/v2/chat/conversations": {
+      "get": {
+        "tags": [
+          "chat · 消息"
+        ],
+        "summary": "消息 - 会话列表",
+        "description": "返回当前用户的会话，附带最后一条消息与未读数，按最后消息时间倒序。\n\n服务：chat；原始注册路径：/api/v2/chat/conversations",
+        "operationId": "get_api_v2_chat_conversations",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "conversations"
+                  ],
+                  "properties": {
+                    "conversations": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "direct",
+                              "group",
+                              "bot",
+                              "system"
+                            ]
+                          },
+                          "name": {
+                            "type": "string",
+                            "description": "群组名称，私聊为空"
+                          },
+                          "avatar_url": {
+                            "type": "string"
+                          },
+                          "created_by": {
+                            "type": "integer"
+                          },
+                          "last_msg_at": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "metadata": {
+                            "type": "object",
+                            "additionalProperties": true
+                          },
+                          "created_at": {
+                            "type": "string"
+                          },
+                          "updated_at": {
+                            "type": "string"
+                          },
+                          "participants": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "integer"
+                                },
+                                "conversation_id": {
+                                  "type": "integer"
+                                },
+                                "user_id": {
+                                  "type": "integer"
+                                },
+                                "role": {
+                                  "type": "string",
+                                  "enum": [
+                                    "member",
+                                    "admin",
+                                    "bot"
+                                  ]
+                                },
+                                "display_name": {
+                                  "type": "string"
+                                },
+                                "avatar_url": {
+                                  "type": "string"
+                                },
+                                "last_read_at": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "muted": {
+                                  "type": "boolean"
+                                },
+                                "joined_at": {
+                                  "type": "string"
+                                }
+                              }
+                            }
+                          },
+                          "last_message": {
+                            "type": "object",
+                            "nullable": true,
+                            "additionalProperties": true
+                          },
+                          "unread_count": {
+                            "type": "integer"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未登录或会话已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          }
+        },
+        "x-nexus-service": "chat",
+        "x-nexus-handler": "",
+        "x-auth": "auth",
+        "x-gateway-exposed": true,
+        "x-gateway-paths": [
+          "/api/v2/chat/{path}"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-completeness": "complete",
+        "x-llm-confidence": "high",
+        "x-llm-evidence": "chat.go:237 c.JSON gin.H{conversations:results}；convWithExtra=Conversation+last_message+unread_count",
+        "x-response-envelope": "raw"
+      },
+      "post": {
+        "tags": [
+          "chat · 消息"
+        ],
+        "summary": "消息 - 创建会话",
+        "description": "创建私聊/群聊/Bot 会话；私聊与 Bot 已存在时返回既有会话。\n\n服务：chat；原始注册路径：/api/v2/chat/conversations",
+        "operationId": "post_api_v2_chat_conversations",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "conversation"
+                  ],
+                  "properties": {
+                    "conversation": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "direct",
+                            "group",
+                            "bot",
+                            "system"
+                          ]
+                        },
+                        "name": {
+                          "type": "string",
+                          "description": "群组名称，私聊为空"
+                        },
+                        "avatar_url": {
+                          "type": "string"
+                        },
+                        "created_by": {
+                          "type": "integer"
+                        },
+                        "last_msg_at": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "metadata": {
+                          "type": "object",
+                          "additionalProperties": true
+                        },
+                        "created_at": {
+                          "type": "string"
+                        },
+                        "updated_at": {
+                          "type": "string"
+                        },
+                        "participants": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer"
+                              },
+                              "conversation_id": {
+                                "type": "integer"
+                              },
+                              "user_id": {
+                                "type": "integer"
+                              },
+                              "role": {
+                                "type": "string",
+                                "enum": [
+                                  "member",
+                                  "admin",
+                                  "bot"
+                                ]
+                              },
+                              "display_name": {
+                                "type": "string"
+                              },
+                              "avatar_url": {
+                                "type": "string"
+                              },
+                              "last_read_at": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "muted": {
+                                "type": "boolean"
+                              },
+                              "joined_at": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未登录或会话已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          }
+        },
+        "x-nexus-service": "chat",
+        "x-nexus-handler": "",
+        "x-auth": "auth",
+        "x-gateway-exposed": true,
+        "x-gateway-paths": [
+          "/api/v2/chat/{path}"
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "member_ids": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "x-inferred": true
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-completeness": "complete",
+        "x-llm-confidence": "high",
+        "x-llm-evidence": "chat.go:329 c.JSON 201 gin.H{conversation:conv}（Conversation: models/chat.go:21）",
+        "x-response-envelope": "raw"
+      }
+    },
+    "/api/v2/chat/conversations/{id}": {
+      "put": {
+        "tags": [
+          "chat · 消息"
+        ],
+        "summary": "消息 - 重命名群聊",
+        "description": "群管理员重命名群聊（1-128 字符）。\n\n服务：chat；原始注册路径：/api/v2/chat/conversations/:id",
+        "operationId": "put_api_v2_chat_conversations_id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "conversation"
+                  ],
+                  "properties": {
+                    "conversation": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "direct",
+                            "group",
+                            "bot",
+                            "system"
+                          ]
+                        },
+                        "name": {
+                          "type": "string",
+                          "description": "群组名称，私聊为空"
+                        },
+                        "avatar_url": {
+                          "type": "string"
+                        },
+                        "created_by": {
+                          "type": "integer"
+                        },
+                        "last_msg_at": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "metadata": {
+                          "type": "object",
+                          "additionalProperties": true
+                        },
+                        "created_at": {
+                          "type": "string"
+                        },
+                        "updated_at": {
+                          "type": "string"
+                        },
+                        "participants": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer"
+                              },
+                              "conversation_id": {
+                                "type": "integer"
+                              },
+                              "user_id": {
+                                "type": "integer"
+                              },
+                              "role": {
+                                "type": "string",
+                                "enum": [
+                                  "member",
+                                  "admin",
+                                  "bot"
+                                ]
+                              },
+                              "display_name": {
+                                "type": "string"
+                              },
+                              "avatar_url": {
+                                "type": "string"
+                              },
+                              "last_read_at": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "muted": {
+                                "type": "boolean"
+                              },
+                              "joined_at": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未登录或会话已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          }
+        },
+        "x-nexus-service": "chat",
+        "x-nexus-handler": "",
+        "x-auth": "auth",
+        "x-gateway-exposed": true,
+        "x-gateway-paths": [
+          "/api/v2/chat/{path}"
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "x-inferred": true
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-completeness": "complete",
+        "x-llm-confidence": "high",
+        "x-llm-evidence": "module.go:98→RenameGroup group_handler.go:188 c.JSON gin.H{conversation:ctx.conv}",
+        "x-response-envelope": "raw"
+      }
+    },
+    "/api/v2/chat/conversations/{id}/announcement": {
+      "put": {
+        "tags": [
+          "chat · 消息"
+        ],
+        "summary": "消息 - 设置群公告",
+        "description": "群管理员设置群公告，写入会话 metadata。\n\n服务：chat；原始注册路径：/api/v2/chat/conversations/:id/announcement",
+        "operationId": "put_api_v2_chat_conversations_id_announcement",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "announcement"
+                  ],
+                  "properties": {
+                    "announcement": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未登录或会话已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          }
+        },
+        "x-nexus-service": "chat",
+        "x-nexus-handler": "",
+        "x-auth": "auth",
+        "x-gateway-exposed": true,
+        "x-gateway-paths": [
+          "/api/v2/chat/{path}"
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "announcement": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "x-inferred": true
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-completeness": "complete",
+        "x-llm-confidence": "high",
+        "x-llm-evidence": "module.go:99→SetAnnouncement group_handler.go:220 c.JSON gin.H{announcement:body}",
+        "x-response-envelope": "raw"
+      }
+    },
+    "/api/v2/chat/conversations/{id}/leave": {
+      "post": {
+        "tags": [
+          "chat · 消息"
+        ],
+        "summary": "消息 - 退出群聊",
+        "description": "成员退出群聊；群主退出时转让，最后一人退出则解散。\n\n服务：chat；原始注册路径：/api/v2/chat/conversations/:id/leave",
+        "operationId": "post_api_v2_chat_conversations_id_leave",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "left"
+                  ],
+                  "properties": {
+                    "left": {
+                      "type": "boolean"
+                    },
+                    "dissolved": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未登录或会话已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          }
+        },
+        "x-nexus-service": "chat",
+        "x-nexus-handler": "",
+        "x-auth": "auth",
+        "x-gateway-exposed": true,
+        "x-gateway-paths": [
+          "/api/v2/chat/{path}"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "x-inferred": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "x-completeness": "complete",
+        "x-llm-confidence": "high",
+        "x-llm-evidence": "module.go:97→LeaveGroup group_handler.go:150 c.JSON gin.H{left[,dissolved]}",
+        "x-response-envelope": "raw"
+      }
+    },
+    "/api/v2/chat/conversations/{id}/members": {
+      "post": {
+        "tags": [
+          "chat · 消息"
+        ],
+        "summary": "消息 - 添加群成员",
+        "description": "群管理员批量添加成员，返回实际新增的用户 ID 与数量。\n\n服务：chat；原始注册路径：/api/v2/chat/conversations/:id/members",
+        "operationId": "post_api_v2_chat_conversations_id_members",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "added",
+                    "count"
+                  ],
+                  "properties": {
+                    "added": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    "count": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未登录或会话已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          }
+        },
+        "x-nexus-service": "chat",
+        "x-nexus-handler": "",
+        "x-auth": "auth",
+        "x-gateway-exposed": true,
+        "x-gateway-paths": [
+          "/api/v2/chat/{path}"
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "member_ids": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "x-inferred": true
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-completeness": "complete",
+        "x-llm-confidence": "high",
+        "x-llm-evidence": "module.go:95→AddMembers group_handler.go:66 c.JSON gin.H{added,count}",
+        "x-response-envelope": "raw"
+      }
+    },
+    "/api/v2/chat/conversations/{id}/members/{user_id}": {
+      "delete": {
+        "tags": [
+          "chat · 消息"
+        ],
+        "summary": "消息 - 移除群成员",
+        "description": "群管理员将指定成员移出群聊并推送通知。\n\n服务：chat；原始注册路径：/api/v2/chat/conversations/:id/members/:user_id",
+        "operationId": "delete_api_v2_chat_conversations_id_members_user_id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "removed",
+                    "user_id"
+                  ],
+                  "properties": {
+                    "removed": {
+                      "type": "boolean"
+                    },
+                    "user_id": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未登录或会话已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          }
+        },
+        "x-nexus-service": "chat",
+        "x-nexus-handler": "",
+        "x-auth": "auth",
+        "x-gateway-exposed": true,
+        "x-gateway-paths": [
+          "/api/v2/chat/{path}"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-completeness": "complete",
+        "x-llm-confidence": "high",
+        "x-llm-evidence": "module.go:96→RemoveMember group_handler.go:111 c.JSON gin.H{removed,user_id}",
+        "x-response-envelope": "raw"
+      }
+    },
+    "/api/v2/chat/conversations/{id}/messages": {
+      "get": {
+        "tags": [
+          "chat · 消息"
+        ],
+        "summary": "消息 - 会话消息列表",
+        "description": "按 created_at 倒序分页返回会话消息，支持 limit 与 before 游标。\n\n服务：chat；原始注册路径：/api/v2/chat/conversations/:id/messages",
+        "operationId": "get_api_v2_chat_conversations_id_messages",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "before",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "messages"
+                  ],
+                  "properties": {
+                    "messages": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "conversation_id": {
+                            "type": "integer"
+                          },
+                          "sender_id": {
+                            "type": "integer"
+                          },
+                          "msg_type": {
+                            "type": "string",
+                            "enum": [
+                              "text",
+                              "image",
+                              "file",
+                              "system",
+                              "ai"
+                            ]
+                          },
+                          "content": {
+                            "type": "string"
+                          },
+                          "metadata": {
+                            "type": "object",
+                            "additionalProperties": true
+                          },
+                          "created_at": {
+                            "type": "string"
+                          },
+                          "sender_name": {
+                            "type": "string"
+                          },
+                          "sender_avatar": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未登录或会话已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          }
+        },
+        "x-nexus-service": "chat",
+        "x-nexus-handler": "",
+        "x-auth": "auth",
+        "x-gateway-exposed": true,
+        "x-gateway-paths": [
+          "/api/v2/chat/{path}"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-completeness": "complete",
+        "x-llm-confidence": "high",
+        "x-llm-evidence": "module.go:92→GetMessages chat.go:412 c.JSON gin.H{messages}",
+        "x-response-envelope": "raw"
+      }
+    },
+    "/api/v2/chat/friends": {
+      "get": {
+        "tags": [
+          "chat · 消息"
+        ],
+        "summary": "消息 - 好友列表",
+        "description": "返回当前用户已接受的好友关系记录。\n\n服务：chat；原始注册路径：/api/v2/chat/friends",
+        "operationId": "get_api_v2_chat_friends",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "friends"
+                  ],
+                  "properties": {
+                    "friends": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "user_id": {
+                            "type": "integer"
+                          },
+                          "friend_id": {
+                            "type": "integer"
+                          },
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "pending",
+                              "accepted",
+                              "blocked"
+                            ]
+                          },
+                          "created_at": {
+                            "type": "string"
+                          },
+                          "updated_at": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未登录或会话已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          }
+        },
+        "x-nexus-service": "chat",
+        "x-nexus-handler": "",
+        "x-auth": "auth",
+        "x-gateway-exposed": true,
+        "x-gateway-paths": [
+          "/api/v2/chat/{path}"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-completeness": "complete",
+        "x-llm-confidence": "high",
+        "x-llm-evidence": "chat.go:483 c.JSON gin.H{friends}（Friendship: models/chat.go:106）",
+        "x-response-envelope": "raw"
+      },
+      "post": {
+        "tags": [
+          "chat · 消息"
+        ],
+        "summary": "消息 - 好友申请",
+        "description": "发送好友申请，已存在关系时返回既有记录。\n\n服务：chat；原始注册路径：/api/v2/chat/friends",
+        "operationId": "post_api_v2_chat_friends",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "friendship"
+                  ],
+                  "properties": {
+                    "friendship": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "user_id": {
+                          "type": "integer"
+                        },
+                        "friend_id": {
+                          "type": "integer"
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "pending",
+                            "accepted",
+                            "blocked"
+                          ]
+                        },
+                        "created_at": {
+                          "type": "string"
+                        },
+                        "updated_at": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未登录或会话已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          }
+        },
+        "x-nexus-service": "chat",
+        "x-nexus-handler": "",
+        "x-auth": "auth",
+        "x-gateway-exposed": true,
+        "x-gateway-paths": [
+          "/api/v2/chat/{path}"
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "friend_id": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "x-inferred": true
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-completeness": "complete",
+        "x-llm-confidence": "high",
+        "x-llm-evidence": "chat.go:497 c.JSON 201 gin.H{friendship}（已存在时附 message）",
+        "x-response-envelope": "raw"
+      }
+    },
+    "/api/v2/chat/friends/{id}/accept": {
+      "put": {
+        "tags": [
+          "chat · 消息"
+        ],
+        "summary": "消息 - 接受好友申请",
+        "description": "接受待处理的好友申请并更新状态为 accepted。\n\n服务：chat；原始注册路径：/api/v2/chat/friends/:id/accept",
+        "operationId": "put_api_v2_chat_friends_id_accept",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "friendship"
+                  ],
+                  "properties": {
+                    "friendship": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "user_id": {
+                          "type": "integer"
+                        },
+                        "friend_id": {
+                          "type": "integer"
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "pending",
+                            "accepted",
+                            "blocked"
+                          ]
+                        },
+                        "created_at": {
+                          "type": "string"
+                        },
+                        "updated_at": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未登录或会话已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          }
+        },
+        "x-nexus-service": "chat",
+        "x-nexus-handler": "",
+        "x-auth": "auth",
+        "x-gateway-exposed": true,
+        "x-gateway-paths": [
+          "/api/v2/chat/{path}"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "x-inferred": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "x-completeness": "complete",
+        "x-llm-confidence": "high",
+        "x-llm-evidence": "module.go:103→AcceptFriend chat.go:534 c.JSON gin.H{friendship}",
+        "x-response-envelope": "raw"
+      }
+    },
+    "/api/v2/chat/online": {
+      "get": {
+        "tags": [
+          "chat · 消息"
+        ],
+        "summary": "消息 - 在线用户列表",
+        "description": "返回当前在线的用户 ID 列表。\n\n服务：chat；原始注册路径：/api/v2/chat/online",
+        "operationId": "get_api_v2_chat_online",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "online_user_ids"
+                  ],
+                  "properties": {
+                    "online_user_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未登录或会话已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          }
+        },
+        "x-nexus-service": "chat",
+        "x-nexus-handler": "",
+        "x-auth": "auth",
+        "x-gateway-exposed": true,
+        "x-gateway-paths": [
+          "/api/v2/chat/{path}"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-completeness": "complete",
+        "x-llm-confidence": "high",
+        "x-llm-evidence": "chat.go:568 c.JSON gin.H{online_user_ids:h.hub.OnlineUserIDs()}",
+        "x-response-envelope": "raw"
+      }
+    },
+    "/api/v2/chat/users/search": {
+      "get": {
+        "tags": [
+          "chat · 消息"
+        ],
+        "summary": "消息 - 搜索用户",
+        "description": "按关键字模糊搜索活跃用户（username/display_name），最多 50 条。\n\n服务：chat；原始注册路径：/api/v2/chat/users/search",
+        "operationId": "get_api_v2_chat_users_search",
+        "parameters": [
+          {
+            "name": "keyword",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "users"
+                  ],
+                  "properties": {
+                    "users": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "username": {
+                            "type": "string"
+                          },
+                          "display_name": {
+                            "type": "string"
+                          },
+                          "avatar_url": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未登录或会话已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          }
+        },
+        "x-nexus-service": "chat",
+        "x-nexus-handler": "",
+        "x-auth": "auth",
+        "x-gateway-exposed": true,
+        "x-gateway-paths": [
+          "/api/v2/chat/{path}"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-completeness": "complete",
+        "x-llm-confidence": "high",
+        "x-llm-evidence": "chat.go:577 c.JSON gin.H{users:result}；userDTO{id,username,display_name,avatar_url}",
+        "x-response-envelope": "raw"
+      }
+    },
+    "/api/v2/chat/ws": {
+      "get": {
+        "tags": [
+          "chat · 消息"
+        ],
+        "summary": "消息 - WebSocket 连接",
+        "description": "升级为 WebSocket，接收与推送聊天/通知实时消息帧。\n\n服务：chat；原始注册路径：/api/v2/chat/ws",
+        "operationId": "get_api_v2_chat_ws",
+        "parameters": [],
+        "responses": {
+          "401": {
+            "description": "未登录或会话已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "101": {
+            "description": "WebSocket 升级 (HTTP 101)"
+          }
+        },
+        "x-nexus-service": "chat",
+        "x-nexus-handler": "",
+        "x-auth": "auth",
+        "x-gateway-exposed": true,
+        "x-gateway-paths": [
+          "/api/v2/chat/{path}"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-completeness": "complete",
+        "x-llm-confidence": "high",
+        "x-llm-evidence": "chat.go:60 wsUpgrader.Upgrade；后续 ReadPump/WritePump 异步收发",
+        "x-response-envelope": "websocket"
+      }
+    },
+    "/api/v2/notifications": {
+      "get": {
+        "tags": [
+          "hub · 其他"
+        ],
+        "summary": "通知服务 - GET /api/v2/notifications 代理",
+        "description": "将请求原样转发到 /api/v2/notifications（后端 chat），响应由目标服务返回。\n\n服务：hub；处理函数：main.main.func101；原始注册路径：/api/v2/notifications",
+        "operationId": "get_api_v2_notifications",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未登录或会话已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          }
+        },
+        "x-nexus-service": "hub",
+        "x-nexus-handler": "main.main.func101",
+        "x-auth": "auth",
+        "x-gateway-exposed": false,
+        "x-nexus-services": [
+          "hub",
+          "chat"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-completeness": "complete",
+        "x-llm-confidence": "low",
+        "x-llm-evidence": "cmd/nexus-hub/main.go 反向代理闭包（main.main.func101）",
+        "x-response-envelope": "raw"
+      },
+      "post": {
+        "tags": [
+          "hub · 其他"
+        ],
+        "summary": "通知服务 - POST /api/v2/notifications 代理",
+        "description": "将请求原样转发到 /api/v2/notifications（后端 chat），响应由目标服务返回。\n\n服务：hub；处理函数：main.main.func102；原始注册路径：/api/v2/notifications",
+        "operationId": "post_api_v2_notifications",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未登录或会话已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          }
+        },
+        "x-nexus-service": "hub",
+        "x-nexus-handler": "main.main.func102",
+        "x-auth": "auth",
+        "x-gateway-exposed": false,
+        "x-nexus-services": [
+          "hub",
+          "chat"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "x-inferred": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "x-completeness": "complete",
+        "x-llm-confidence": "low",
+        "x-llm-evidence": "cmd/nexus-hub/main.go 反向代理闭包（main.main.func102）",
+        "x-response-envelope": "raw"
+      }
+    },
+    "/api/v2/notifications/batch": {
+      "delete": {
+        "tags": [
+          "chat · 其他"
+        ],
+        "summary": "通知 - 批量删除",
+        "description": "按 ID 列表批量删除当前用户的通知。\n\n服务：chat；原始注册路径：/api/v2/notifications/batch",
+        "operationId": "delete_api_v2_notifications_batch",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "ok",
+                    "deleted"
+                  ],
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "deleted": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未登录或会话已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          }
+        },
+        "x-nexus-service": "chat",
+        "x-nexus-handler": "",
+        "x-auth": "auth",
+        "x-gateway-exposed": true,
+        "x-gateway-paths": [
+          "/api/v2/notifications/{path}"
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "ids": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-completeness": "complete",
+        "x-llm-confidence": "high",
+        "x-llm-evidence": "notification_handler.go:176 c.JSON gin.H{ok,deleted}",
+        "x-response-envelope": "raw"
+      }
+    },
+    "/api/v2/notifications/item/{id}": {
+      "delete": {
+        "tags": [
+          "chat · 其他"
+        ],
+        "summary": "通知 - 删除单条",
+        "description": "删除当前用户的单条通知。\n\n服务：chat；原始注册路径：/api/v2/notifications/item/:id",
+        "operationId": "delete_api_v2_notifications_item_id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "ok"
+                  ],
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未登录或会话已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          }
+        },
+        "x-nexus-service": "chat",
+        "x-nexus-handler": "",
+        "x-auth": "auth",
+        "x-gateway-exposed": true,
+        "x-gateway-paths": [
+          "/api/v2/notifications/{path}"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-completeness": "complete",
+        "x-llm-confidence": "high",
+        "x-llm-evidence": "module.go:151→DeleteOne notification_handler.go:160 c.JSON gin.H{ok:true}",
+        "x-response-envelope": "raw"
+      }
+    },
+    "/api/v2/notifications/read": {
+      "delete": {
+        "tags": [
+          "chat · 其他"
+        ],
+        "summary": "通知 - 清除已读",
+        "description": "删除当前用户全部（或指定 type 的）已读通知。\n\n服务：chat；原始注册路径：/api/v2/notifications/read",
+        "operationId": "delete_api_v2_notifications_read",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "ok",
+                    "deleted"
+                  ],
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "deleted": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未登录或会话已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          }
+        },
+        "x-nexus-service": "chat",
+        "x-nexus-handler": "",
+        "x-auth": "auth",
+        "x-gateway-exposed": true,
+        "x-gateway-paths": [
+          "/api/v2/notifications/{path}"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-completeness": "complete",
+        "x-llm-confidence": "high",
+        "x-llm-evidence": "notification_handler.go:464 c.JSON gin.H{ok,deleted}",
+        "x-response-envelope": "raw"
+      }
+    },
+    "/api/v2/notifications/read-all": {
+      "put": {
+        "tags": [
+          "chat · 其他"
+        ],
+        "summary": "通知 - 全部已读",
+        "description": "将当前用户全部（或指定 type 的）通知标记为已读。\n\n服务：chat；原始注册路径：/api/v2/notifications/read-all",
+        "operationId": "put_api_v2_notifications_read_all",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "ok"
+                  ],
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未登录或会话已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          }
+        },
+        "x-nexus-service": "chat",
+        "x-nexus-handler": "",
+        "x-auth": "auth",
+        "x-gateway-exposed": true,
+        "x-gateway-paths": [
+          "/api/v2/notifications/{path}"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "x-inferred": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "x-completeness": "complete",
+        "x-llm-confidence": "high",
+        "x-llm-evidence": "notification_handler.go:126 c.JSON gin.H{ok:true}",
+        "x-response-envelope": "raw"
+      }
+    },
+    "/api/v2/notifications/sends": {
+      "get": {
+        "tags": [
+          "chat · 其他"
+        ],
+        "summary": "通知 - 发送记录列表",
+        "description": "分页返回通知发送记录（含实时已读数）。\n\n服务：chat；原始注册路径：/api/v2/notifications/sends",
+        "operationId": "get_api_v2_notifications_sends",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "description": "业务状态码，200 表示成功"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "list",
+                        "total"
+                      ],
+                      "properties": {
+                        "list": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer"
+                              },
+                              "idempotency_key": {
+                                "type": "string"
+                              },
+                              "from_user_id": {
+                                "type": "integer"
+                              },
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "system",
+                                  "comment",
+                                  "like",
+                                  "follow",
+                                  "friend",
+                                  "mention",
+                                  "ticket"
+                                ]
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "content": {
+                                "type": "string"
+                              },
+                              "display": {
+                                "type": "string",
+                                "enum": [
+                                  "toast",
+                                  "banner"
+                                ]
+                              },
+                              "recipient_mode": {
+                                "type": "string",
+                                "enum": [
+                                  "all",
+                                  "selected"
+                                ]
+                              },
+                              "recipient_ids": {
+                                "type": "string"
+                              },
+                              "recipient_count": {
+                                "type": "integer"
+                              },
+                              "read_count": {
+                                "type": "integer"
+                              },
+                              "expires_at": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "scheduled_at": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "status": {
+                                "type": "string",
+                                "enum": [
+                                  "sent",
+                                  "sending",
+                                  "scheduled",
+                                  "cancelled"
+                                ]
+                              },
+                              "created_at": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        },
+                        "total": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未登录或会话已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          }
+        },
+        "x-nexus-service": "chat",
+        "x-nexus-handler": "",
+        "x-auth": "auth",
+        "x-gateway-exposed": true,
+        "x-gateway-paths": [
+          "/api/v2/notifications/{path}"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-completeness": "complete",
+        "x-llm-confidence": "high",
+        "x-llm-evidence": "notification_handler.go:477 c.JSON gin.H{code:2000,data:{list,total}}（NotificationSend: models/chat.go:254）",
+        "x-response-envelope": "nexus"
+      }
+    },
+    "/api/v2/notifications/sends/{id}": {
+      "delete": {
+        "tags": [
+          "chat · 其他"
+        ],
+        "summary": "通知 - 删除发送记录",
+        "description": "删除发送记录及其关联通知。\n\n服务：chat；原始注册路径：/api/v2/notifications/sends/:id",
+        "operationId": "delete_api_v2_notifications_sends_id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "ok"
+                  ],
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未登录或会话已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          }
+        },
+        "x-nexus-service": "chat",
+        "x-nexus-handler": "",
+        "x-auth": "auth",
+        "x-gateway-exposed": true,
+        "x-gateway-paths": [
+          "/api/v2/notifications/{path}"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-completeness": "complete",
+        "x-llm-confidence": "high",
+        "x-llm-evidence": "module.go:157→DeleteSend notification_handler.go:603 c.JSON gin.H{ok:true}",
+        "x-response-envelope": "raw"
+      },
+      "get": {
+        "tags": [
+          "chat · 其他"
+        ],
+        "summary": "通知 - 发送记录详情",
+        "description": "返回发送记录、关联通知分页列表与统计。\n\n服务：chat；原始注册路径：/api/v2/notifications/sends/:id",
+        "operationId": "get_api_v2_notifications_sends_id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "send",
+                    "notifications",
+                    "total"
+                  ],
+                  "properties": {
+                    "send": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "idempotency_key": {
+                          "type": "string"
+                        },
+                        "from_user_id": {
+                          "type": "integer"
+                        },
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "system",
+                            "comment",
+                            "like",
+                            "follow",
+                            "friend",
+                            "mention",
+                            "ticket"
+                          ]
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "content": {
+                          "type": "string"
+                        },
+                        "display": {
+                          "type": "string",
+                          "enum": [
+                            "toast",
+                            "banner"
+                          ]
+                        },
+                        "recipient_mode": {
+                          "type": "string",
+                          "enum": [
+                            "all",
+                            "selected"
+                          ]
+                        },
+                        "recipient_ids": {
+                          "type": "string"
+                        },
+                        "recipient_count": {
+                          "type": "integer"
+                        },
+                        "read_count": {
+                          "type": "integer"
+                        },
+                        "expires_at": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "scheduled_at": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "sent",
+                            "sending",
+                            "scheduled",
+                            "cancelled"
+                          ]
+                        },
+                        "created_at": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "notifications": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "user_id": {
+                            "type": "integer"
+                          },
+                          "send_id": {
+                            "type": "integer"
+                          },
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "system",
+                              "comment",
+                              "like",
+                              "follow",
+                              "friend",
+                              "mention",
+                              "ticket"
+                            ]
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "content": {
+                            "type": "string"
+                          },
+                          "display": {
+                            "type": "string",
+                            "enum": [
+                              "toast",
+                              "banner"
+                            ]
+                          },
+                          "from_user_id": {
+                            "type": "integer"
+                          },
+                          "target_type": {
+                            "type": "string"
+                          },
+                          "target_id": {
+                            "type": "integer"
+                          },
+                          "is_read": {
+                            "type": "boolean"
+                          },
+                          "is_starred": {
+                            "type": "boolean"
+                          },
+                          "expires_at": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "created_at": {
+                            "type": "string"
+                          },
+                          "from_user_name": {
+                            "type": "string"
+                          },
+                          "from_user_avatar": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "total": {
+                      "type": "integer"
+                    },
+                    "page": {
+                      "type": "integer"
+                    },
+                    "page_size": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未登录或会话已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          }
+        },
+        "x-nexus-service": "chat",
+        "x-nexus-handler": "",
+        "x-auth": "auth",
+        "x-gateway-exposed": true,
+        "x-gateway-paths": [
+          "/api/v2/notifications/{path}"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-completeness": "complete",
+        "x-llm-confidence": "high",
+        "x-llm-evidence": "module.go:156→SendDetail notification_handler.go:536 c.JSON gin.H{send,notifications,total,page,page_size}",
+        "x-response-envelope": "raw"
+      }
+    },
+    "/api/v2/notifications/sends/{id}/cancel": {
+      "put": {
+        "tags": [
+          "chat · 其他"
+        ],
+        "summary": "通知 - 取消定时发送",
+        "description": "将待发送（scheduled）的通知记录取消。\n\n服务：chat；原始注册路径：/api/v2/notifications/sends/:id/cancel",
+        "operationId": "put_api_v2_notifications_sends_id_cancel",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "ok"
+                  ],
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未登录或会话已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          }
+        },
+        "x-nexus-service": "chat",
+        "x-nexus-handler": "",
+        "x-auth": "auth",
+        "x-gateway-exposed": true,
+        "x-gateway-paths": [
+          "/api/v2/notifications/{path}"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "x-inferred": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "x-completeness": "complete",
+        "x-llm-confidence": "high",
+        "x-llm-evidence": "module.go:158→CancelScheduled notification_handler.go:342 c.JSON gin.H{ok:true}",
+        "x-response-envelope": "raw"
+      }
+    },
+    "/api/v2/notifications/unread-count": {
+      "get": {
+        "tags": [
+          "chat · 其他"
+        ],
+        "summary": "通知 - 未读数",
+        "description": "返回当前用户未读通知总数及按 type 的计数。\n\n服务：chat；原始注册路径：/api/v2/notifications/unread-count",
+        "operationId": "get_api_v2_notifications_unread_count",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "total",
+                    "counts"
+                  ],
+                  "properties": {
+                    "total": {
+                      "type": "integer"
+                    },
+                    "counts": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未登录或会话已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          }
+        },
+        "x-nexus-service": "chat",
+        "x-nexus-handler": "",
+        "x-auth": "auth",
+        "x-gateway-exposed": true,
+        "x-gateway-paths": [
+          "/api/v2/notifications/{path}"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-completeness": "complete",
+        "x-llm-confidence": "high",
+        "x-llm-evidence": "notification_handler.go:71 c.JSON gin.H{total,counts}",
+        "x-response-envelope": "raw"
+      }
+    },
+    "/api/v2/notifications/{id}/read": {
+      "put": {
+        "tags": [
+          "chat · 其他"
+        ],
+        "summary": "通知 - 标记已读",
+        "description": "将单条通知标记为已读并刷新发送记录已读计数。\n\n服务：chat；原始注册路径：/api/v2/notifications/:id/read",
+        "operationId": "put_api_v2_notifications_id_read",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "ok"
+                  ],
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未登录或会话已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          }
+        },
+        "x-nexus-service": "chat",
+        "x-nexus-handler": "",
+        "x-auth": "auth",
+        "x-gateway-exposed": true,
+        "x-gateway-paths": [
+          "/api/v2/notifications/{path}"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "x-inferred": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "x-completeness": "complete",
+        "x-llm-confidence": "high",
+        "x-llm-evidence": "module.go:152→MarkRead notification_handler.go:97 c.JSON gin.H{ok:true}",
+        "x-response-envelope": "raw"
+      }
+    },
+    "/api/v2/notifications/{id}/star": {
+      "put": {
+        "tags": [
+          "chat · 其他"
+        ],
+        "summary": "通知 - 切换收藏",
+        "description": "切换单条通知的收藏（星标）状态。\n\n服务：chat；原始注册路径：/api/v2/notifications/:id/star",
+        "operationId": "put_api_v2_notifications_id_star",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "ok",
+                    "is_starred"
+                  ],
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "is_starred": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未登录或会话已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          }
+        },
+        "x-nexus-service": "chat",
+        "x-nexus-handler": "",
+        "x-auth": "auth",
+        "x-gateway-exposed": true,
+        "x-gateway-paths": [
+          "/api/v2/notifications/{path}"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "x-inferred": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "x-completeness": "complete",
+        "x-llm-confidence": "high",
+        "x-llm-evidence": "module.go:153→ToggleStar notification_handler.go:190 c.JSON gin.H{ok,is_starred}",
+        "x-response-envelope": "raw"
+      }
+    },
+    "/api/v2/social/block": {
+      "post": {
+        "tags": [
+          "chat · 消息"
+        ],
+        "summary": "消息 - 拉黑/取消拉黑",
+        "description": "切换对目标用户的拉黑状态，拉黑时同时移除关注与好友关系。\n\n服务：chat；原始注册路径：/api/v2/social/block",
+        "operationId": "post_api_v2_social_block",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "blocked"
+                  ],
+                  "properties": {
+                    "blocked": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未登录或会话已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          }
+        },
+        "x-nexus-service": "chat",
+        "x-nexus-handler": "",
+        "x-auth": "auth",
+        "x-gateway-exposed": true,
+        "x-gateway-paths": [
+          "/api/v2/social/{path}"
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "target_id": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "x-inferred": true
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-completeness": "complete",
+        "x-llm-confidence": "high",
+        "x-llm-evidence": "relation_handler.go:175 c.JSON gin.H{blocked:true|false}",
+        "x-response-envelope": "raw"
+      }
+    },
+    "/api/v2/social/follow": {
+      "post": {
+        "tags": [
+          "chat · 消息"
+        ],
+        "summary": "消息 - 关注/取消关注",
+        "description": "切换对目标用户的关注状态。\n\n服务：chat；原始注册路径：/api/v2/social/follow",
+        "operationId": "post_api_v2_social_follow",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "followed"
+                  ],
+                  "properties": {
+                    "followed": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未登录或会话已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          }
+        },
+        "x-nexus-service": "chat",
+        "x-nexus-handler": "",
+        "x-auth": "auth",
+        "x-gateway-exposed": true,
+        "x-gateway-paths": [
+          "/api/v2/social/{path}"
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "target_id": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "x-inferred": true
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-completeness": "complete",
+        "x-llm-confidence": "high",
+        "x-llm-evidence": "relation_handler.go:26 c.JSON gin.H{followed:true|false}",
+        "x-response-envelope": "raw"
+      }
+    },
+    "/api/v2/social/follower/{id}": {
+      "delete": {
+        "tags": [
+          "chat · 消息"
+        ],
+        "summary": "消息 - 移除粉丝",
+        "description": "移除某个关注我的粉丝（删除其关注关系）。\n\n服务：chat；原始注册路径：/api/v2/social/follower/:id",
+        "operationId": "delete_api_v2_social_follower_id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "removed"
+                  ],
+                  "properties": {
+                    "removed": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未登录或会话已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          }
+        },
+        "x-nexus-service": "chat",
+        "x-nexus-handler": "",
+        "x-auth": "auth",
+        "x-gateway-exposed": true,
+        "x-gateway-paths": [
+          "/api/v2/social/{path}"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-completeness": "complete",
+        "x-llm-confidence": "high",
+        "x-llm-evidence": "module.go:130→RemoveFollower relation_handler.go:238 c.JSON gin.H{removed:true}",
+        "x-response-envelope": "raw"
+      }
+    },
+    "/api/v2/social/followers": {
+      "get": {
+        "tags": [
+          "chat · 消息"
+        ],
+        "summary": "消息 - 粉丝列表",
+        "description": "返回关注我的用户列表及是否互相关注。\n\n服务：chat；原始注册路径：/api/v2/social/followers",
+        "operationId": "get_api_v2_social_followers",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "relations": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "user_id": {
+                            "type": "integer"
+                          },
+                          "target_id": {
+                            "type": "integer"
+                          },
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "follow",
+                              "friend",
+                              "block"
+                            ]
+                          },
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "active",
+                              "pending"
+                            ]
+                          },
+                          "created_at": {
+                            "type": "string"
+                          },
+                          "updated_at": {
+                            "type": "string"
+                          },
+                          "target_name": {
+                            "type": "string"
+                          },
+                          "target_avatar": {
+                            "type": "string"
+                          },
+                          "is_following": {
+                            "type": "boolean"
+                          }
+                        }
+                      }
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未登录或会话已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          }
+        },
+        "x-nexus-service": "chat",
+        "x-nexus-handler": "",
+        "x-auth": "auth",
+        "x-gateway-exposed": true,
+        "x-gateway-paths": [
+          "/api/v2/social/{path}"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-completeness": "complete",
+        "x-llm-confidence": "high",
+        "x-llm-evidence": "relation_handler.go:212 c.JSON gin.H{relations,total}（UserRelation: models/chat.go:197）",
+        "x-response-envelope": "raw"
+      }
+    },
+    "/api/v2/social/following": {
+      "get": {
+        "tags": [
+          "chat · 消息"
+        ],
+        "summary": "消息 - 关注列表",
+        "description": "返回我关注的用户列表。\n\n服务：chat；原始注册路径：/api/v2/social/following",
+        "operationId": "get_api_v2_social_following",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "relations": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "user_id": {
+                            "type": "integer"
+                          },
+                          "target_id": {
+                            "type": "integer"
+                          },
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "follow",
+                              "friend",
+                              "block"
+                            ]
+                          },
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "active",
+                              "pending"
+                            ]
+                          },
+                          "created_at": {
+                            "type": "string"
+                          },
+                          "updated_at": {
+                            "type": "string"
+                          },
+                          "target_name": {
+                            "type": "string"
+                          },
+                          "target_avatar": {
+                            "type": "string"
+                          },
+                          "is_following": {
+                            "type": "boolean"
+                          }
+                        }
+                      }
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未登录或会话已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          }
+        },
+        "x-nexus-service": "chat",
+        "x-nexus-handler": "",
+        "x-auth": "auth",
+        "x-gateway-exposed": true,
+        "x-gateway-paths": [
+          "/api/v2/social/{path}"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-completeness": "complete",
+        "x-llm-confidence": "high",
+        "x-llm-evidence": "relation_handler.go:202 c.JSON gin.H{relations,total}",
+        "x-response-envelope": "raw"
+      }
+    },
+    "/api/v2/social/friend/request": {
+      "post": {
+        "tags": [
+          "chat · 消息"
+        ],
+        "summary": "消息 - 好友申请",
+        "description": "向目标用户发送好友申请，已存在时返回其状态。\n\n服务：chat；原始注册路径：/api/v2/social/friend/request",
+        "operationId": "post_api_v2_social_friend_request",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "status"
+                  ],
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "id": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未登录或会话已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          }
+        },
+        "x-nexus-service": "chat",
+        "x-nexus-handler": "",
+        "x-auth": "auth",
+        "x-gateway-exposed": true,
+        "x-gateway-paths": [
+          "/api/v2/social/{path}"
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "target_id": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "x-inferred": true
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-completeness": "complete",
+        "x-llm-confidence": "high",
+        "x-llm-evidence": "relation_handler.go:63 c.JSON gin.H{status:\"pending\",id}（已存在时 status+message）",
+        "x-response-envelope": "raw"
+      }
+    },
+    "/api/v2/social/friend/requests": {
+      "get": {
+        "tags": [
+          "chat · 消息"
+        ],
+        "summary": "消息 - 好友申请列表",
+        "description": "返回待我处理的好友申请列表。\n\n服务：chat；原始注册路径：/api/v2/social/friend/requests",
+        "operationId": "get_api_v2_social_friend_requests",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "relations": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "user_id": {
+                            "type": "integer"
+                          },
+                          "target_id": {
+                            "type": "integer"
+                          },
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "follow",
+                              "friend",
+                              "block"
+                            ]
+                          },
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "active",
+                              "pending"
+                            ]
+                          },
+                          "created_at": {
+                            "type": "string"
+                          },
+                          "updated_at": {
+                            "type": "string"
+                          },
+                          "target_name": {
+                            "type": "string"
+                          },
+                          "target_avatar": {
+                            "type": "string"
+                          },
+                          "is_following": {
+                            "type": "boolean"
+                          }
+                        }
+                      }
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未登录或会话已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          }
+        },
+        "x-nexus-service": "chat",
+        "x-nexus-handler": "",
+        "x-auth": "auth",
+        "x-gateway-exposed": true,
+        "x-gateway-paths": [
+          "/api/v2/social/{path}"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-completeness": "complete",
+        "x-llm-confidence": "high",
+        "x-llm-evidence": "relation_handler.go:301 c.JSON gin.H{relations,total}",
+        "x-response-envelope": "raw"
+      }
+    },
+    "/api/v2/social/friend/{id}": {
+      "delete": {
+        "tags": [
+          "chat · 消息"
+        ],
+        "summary": "消息 - 删除好友",
+        "description": "删除好友关系（双向）。\n\n服务：chat；原始注册路径：/api/v2/social/friend/:id",
+        "operationId": "delete_api_v2_social_friend_id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "removed"
+                  ],
+                  "properties": {
+                    "removed": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未登录或会话已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          }
+        },
+        "x-nexus-service": "chat",
+        "x-nexus-handler": "",
+        "x-auth": "auth",
+        "x-gateway-exposed": true,
+        "x-gateway-paths": [
+          "/api/v2/social/{path}"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-completeness": "complete",
+        "x-llm-confidence": "high",
+        "x-llm-evidence": "module.go:136→FriendRemove relation_handler.go:254 c.JSON gin.H{removed:true}",
+        "x-response-envelope": "raw"
+      }
+    },
+    "/api/v2/social/friend/{id}/accept": {
+      "put": {
+        "tags": [
+          "chat · 消息"
+        ],
+        "summary": "消息 - 接受好友申请",
+        "description": "接受好友申请，建立双向好友与互相关注关系。\n\n服务：chat；原始注册路径：/api/v2/social/friend/:id/accept",
+        "operationId": "put_api_v2_social_friend_id_accept",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "status"
+                  ],
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未登录或会话已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          }
+        },
+        "x-nexus-service": "chat",
+        "x-nexus-handler": "",
+        "x-auth": "auth",
+        "x-gateway-exposed": true,
+        "x-gateway-paths": [
+          "/api/v2/social/{path}"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "x-inferred": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "x-completeness": "complete",
+        "x-llm-confidence": "high",
+        "x-llm-evidence": "module.go:133→FriendAccept relation_handler.go:108 c.JSON gin.H{status:\"accepted\"}",
+        "x-response-envelope": "raw"
+      }
+    },
+    "/api/v2/social/friend/{id}/reject": {
+      "put": {
+        "tags": [
+          "chat · 消息"
+        ],
+        "summary": "消息 - 拒绝好友申请",
+        "description": "拒绝并删除待处理的好友申请。\n\n服务：chat；原始注册路径：/api/v2/social/friend/:id/reject",
+        "operationId": "put_api_v2_social_friend_id_reject",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "status"
+                  ],
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未登录或会话已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          }
+        },
+        "x-nexus-service": "chat",
+        "x-nexus-handler": "",
+        "x-auth": "auth",
+        "x-gateway-exposed": true,
+        "x-gateway-paths": [
+          "/api/v2/social/{path}"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "x-inferred": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "x-completeness": "complete",
+        "x-llm-confidence": "high",
+        "x-llm-evidence": "module.go:134→FriendReject relation_handler.go:157 c.JSON gin.H{status:\"rejected\"}",
+        "x-response-envelope": "raw"
+      }
+    },
+    "/api/v2/social/friends": {
+      "get": {
+        "tags": [
+          "chat · 消息"
+        ],
+        "summary": "消息 - 好友列表",
+        "description": "返回已接受的好友关系列表（统一社交关系 API）。\n\n服务：chat；原始注册路径：/api/v2/social/friends",
+        "operationId": "get_api_v2_social_friends",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "relations": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "user_id": {
+                            "type": "integer"
+                          },
+                          "target_id": {
+                            "type": "integer"
+                          },
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "follow",
+                              "friend",
+                              "block"
+                            ]
+                          },
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "active",
+                              "pending"
+                            ]
+                          },
+                          "created_at": {
+                            "type": "string"
+                          },
+                          "updated_at": {
+                            "type": "string"
+                          },
+                          "target_name": {
+                            "type": "string"
+                          },
+                          "target_avatar": {
+                            "type": "string"
+                          },
+                          "is_following": {
+                            "type": "boolean"
+                          }
+                        }
+                      }
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未登录或会话已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          }
+        },
+        "x-nexus-service": "chat",
+        "x-nexus-handler": "",
+        "x-auth": "auth",
+        "x-gateway-exposed": true,
+        "x-gateway-paths": [
+          "/api/v2/social/{path}"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-completeness": "complete",
+        "x-llm-confidence": "high",
+        "x-llm-evidence": "relation_handler.go:291 c.JSON gin.H{relations,total}",
+        "x-response-envelope": "raw"
+      }
+    },
+    "/api/v2/social/status/{target_id}": {
+      "get": {
+        "tags": [
+          "chat · 消息"
+        ],
+        "summary": "消息 - 查询关系状态",
+        "description": "返回当前用户对目标用户的关系映射（类型→状态）。\n\n服务：chat；原始注册路径：/api/v2/social/status/:target_id",
+        "operationId": "get_api_v2_social_status_target_id",
+        "parameters": [
+          {
+            "name": "target_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "relations"
+                  ],
+                  "properties": {
+                    "relations": {
+                      "type": "object",
+                      "description": "关系类型(follow/friend/block)→状态",
+                      "additionalProperties": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未登录或会话已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NexusError"
+                }
+              }
+            }
+          }
+        },
+        "x-nexus-service": "chat",
+        "x-nexus-handler": "",
+        "x-auth": "auth",
+        "x-gateway-exposed": true,
+        "x-gateway-paths": [
+          "/api/v2/social/{path}"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "x-completeness": "complete",
+        "x-llm-confidence": "high",
+        "x-llm-evidence": "module.go:140→RelationStatusCheck relation_handler.go:321 c.JSON gin.H{relations:map[string]string}",
+        "x-response-envelope": "raw"
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "NexusError": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "cookieAuth": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "nexus_session",
+        "description": "平台会话 Cookie（登录后由 /api/v2/auth/login 下发）"
+      }
+    }
+  }
+}

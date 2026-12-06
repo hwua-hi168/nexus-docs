@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <link rel="icon" href="data:," />
+  <title>山东工程职业技术大学 · Hi168 API 文档</title>
+  <style>
+    :root {
+      /* 供 Scalar 内部布局预留顶部固定栏高度 */
+      --scalar-custom-header-height: 64px;
+      --doc-header-bg: #ffffff;
+      --doc-header-border: #e3e8ef;
+      --doc-text: #1f2937;
+      --doc-muted: #6b7280;
+      --doc-brand: #1f6feb;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      color: var(--doc-text);
+      background: #fff;
+    }
+
+    /* 顶部信息栏（固定）。Scalar 通过 --scalar-custom-header-height 自动下移。 */
+    #site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--scalar-custom-header-height);
+      z-index: 2147483000;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 0 16px;
+      background: var(--doc-header-bg);
+      border-bottom: 1px solid var(--doc-header-border);
+      box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 0 1 auto; }
+    .brand-badge {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 26px;
+      padding: 0 9px;
+      border-radius: 6px;
+      background: var(--doc-brand);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 650;
+      line-height: 1.2;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .brand .sub {
+      display: block;
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--doc-muted);
+      margin-top: 2px;
+    }
+    #service-select {
+      height: 32px;
+      border: 1px solid var(--doc-header-border);
+      border-radius: 6px;
+      padding: 0 8px;
+      font-size: 13px;
+      background: #fff;
+      color: var(--doc-text);
+      flex: 0 0 auto;
+    }
+    .header-link {
+      font-size: 12px;
+      color: var(--doc-brand);
+      text-decoration: none;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+    .stats {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      flex: 0 1 auto;
+    }
+    .stats::-webkit-scrollbar { display: none; }
+    .chip {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      padding: 5px 10px;
+      border: 1px solid var(--doc-header-border);
+      border-radius: 999px;
+      background: #f8fafc;
+      font-size: 12px;
+      color: var(--doc-muted);
+      flex: 0 0 auto;
+    }
+    .chip b {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--doc-text);
+      font-variant-numeric: tabular-nums;
+    }
+    .chip.pending b { color: var(--doc-muted); font-weight: 500; }
+    .warn-pill {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #fff1f0;
+      border: 1px solid #ffccc7;
+      color: #cf1322;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .warn-pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #cf1322;
+    }
+
+    /* 加载提示 */
+    #loading {
+      position: fixed;
+      inset: var(--scalar-custom-header-height) 0 0 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: #fff;
+      color: var(--doc-muted);
+      font-size: 14px;
+    }
+    #loading[hidden] { display: none; }
+    .spinner {
+      width: 20px;
+      height: 20px;
+      border: 2px solid #d0d7de;
+      border-top-color: var(--doc-brand);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* 错误提示 */
+    #load-error {
+      position: fixed;
+      inset: var(--scalar-custom-header-height) 0 0 0;
+      z-index: 2000;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 48px 16px;
+      background: #f8fafc;
+      overflow: auto;
+    }
+    #load-error[hidden] { display: none; }
+    .error-card {
+      width: 100%;
+      max-width: 720px;
+      background: #fff;
+      border: 1px solid #ffccc7;
+      border-radius: 12px;
+      padding: 24px 28px;
+      box-shadow: 0 8px 24px rgba(16, 24, 40, 0.08);
+    }
+    .error-card h2 { margin: 0 0 10px; font-size: 20px; color: #cf1322; }
+    .error-card p { margin: 8px 0; line-height: 1.7; color: var(--doc-text); }
+    .error-card .detail {
+      margin: 14px 0;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: #fff7f6;
+      border: 1px dashed #ffa39e;
+      color: #a8071a;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .error-card ul { margin: 12px 0 0; padding-left: 20px; line-height: 1.8; color: var(--doc-muted); font-size: 13.5px; }
+    .error-card code {
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: #f1f5f9;
+      color: #334155;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+    }
+    .error-actions { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--doc-brand);
+      background: var(--doc-brand);
+      color: #fff;
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .btn.secondary { background: #fff; color: var(--doc-brand); }
+    .btn:hover { filter: brightness(1.05); }
+
+    #scalar-mount { min-height: calc(100dvh - var(--scalar-custom-header-height)); }
+
+    @media (max-width: 900px) {
+      .brand .sub { display: none; }
+      .brand h1 { font-size: 15px; }
+    }
+    @media (max-width: 720px) {
+      :root { --scalar-custom-header-height: 56px; }
+      #site-header { gap: 10px; padding: 0 10px; }
+      .chip { padding: 4px 8px; }
+      .warn-pill { padding: 4px 8px; }
+      .warn-pill .warn-text { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header id="site-header">
+    <div class="brand">
+      <span class="brand-badge">Hi168</span>
+      <div>
+        <h1>山东工程职业技术大学 · Hi168 API 文档</h1>
+        <span class="sub">本地离线文档 · Scalar API Reference</span>
+      </div>
+    </div>
+    <select id="service-select" aria-label="选择服务"></select>
+    <a class="header-link" href="./openapi.json" download>完整 JSON</a>
+
+    <div class="stats" aria-live="polite" aria-label="文档统计">
+      <span class="chip pending" id="chip-routes" title="接口路由总数（按 path + method 统计）">
+        <span>路由</span><b id="stat-routes">—</b>
+      </span>
+      <span class="chip pending" id="chip-services" title="分组数（按 tag 统计）">
+        <span>分组</span><b id="stat-services">—</b>
+      </span>
+      <span class="chip pending" id="chip-generated" title="openapi.json 生成时间">
+        <span>生成时间</span><b id="stat-generated">—</b>
+      </span>
+    </div>
+
+    <span class="warn-pill" role="note" title="内部文档，请勿外传">
+      <span class="warn-text">内部文档，请勿外传</span>
+    </span>
+  </header>
+
+  <div id="loading">
+    <span class="spinner" aria-hidden="true"></span>
+    <span>正在加载 API 文档…</span>
+  </div>
+
+  <div id="load-error" hidden>
+    <div class="error-card">
+      <h2>无法加载 API 文档</h2>
+      <p>
+        页面需要同目录下的 <code>specs/&lt;service&gt;.json</code> 与 <code>scalar.js</code>。
+        当前无法读取所选服务的 OpenAPI JSON，因此文档无法展示。
+      </p>
+      <div class="detail" id="load-error-detail"></div>
+      <ul>
+        <li>确认 <code>specs/&lt;service&gt;.json</code> 已与本页面放在同一目录，且文件名大小写一致。</li>
+        <li>确认文件是合法的 JSON（OpenAPI 3.x）。</li>
+        <li>如通过 <code>file://</code> 直接打开，请改用 HTTP 服务访问（浏览器通常禁止本地文件跨域读取）。</li>
+        <li>如页面部署在 <code>/help/admin/api-docs/</code>，资源地址应为 <code>/help/admin/api-docs/specs/&lt;service&gt;.json</code>。</li>
+      </ul>
+      <div class="error-actions">
+        <button class="btn" type="button" id="btn-reload">重新加载</button>
+        <button class="btn secondary" type="button" id="btn-copy-path">复制 openapi.json 地址</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="scalar-mount" aria-label="API 参考"></main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var SERVICES = ["hub", "education", "cloud", "s3", "commerce", "community", "research", "auth", "chat"];
+      var LABELS = {
+        hub: "Hub / 门户后台",
+        education: "Education / 教育",
+        cloud: "Cloud / 云平台",
+        s3: "S3 / 对象存储",
+        commerce: "Commerce / 商务",
+        community: "Community / 社区",
+        research: "Research / 科研",
+        auth: "Auth / 认证",
+        chat: "Chat / 消息"
+      };
+      var params = new URLSearchParams(location.search);
+      var current = params.get("spec") || "hub";
+      if (SERVICES.indexOf(current) < 0) current = "hub";
+      var specUrl = "./specs/" + current + ".json";
+      var scalarUrl = "./scalar.js";
+      var METHOD_SET = {
+        get: true, post: true, put: true, patch: true,
+        delete: true, head: true, options: true, trace: true
+      };
+
+      var $ = function (id) { return document.getElementById(id); };
+
+      var serviceSelect = $("service-select");
+      if (serviceSelect) {
+        SERVICES.forEach(function (svc) {
+          var opt = document.createElement("option");
+          opt.value = svc;
+          opt.textContent = LABELS[svc] || svc;
+          if (svc === current) opt.selected = true;
+          serviceSelect.appendChild(opt);
+        });
+        serviceSelect.addEventListener("change", function () {
+          location.search = "?spec=" + encodeURIComponent(serviceSelect.value);
+        });
+      }
+
+      function setText(id, value) {
+        var el = $(id);
+        if (el) el.textContent = value;
+      }
+
+      function markChipDone(id) {
+        var el = $(id);
+        if (el) el.classList.remove("pending");
+      }
+
+      function showError(message) {
+        var loading = $("loading");
+        if (loading) loading.hidden = true;
+        var detail = $("load-error-detail");
+        if (detail) detail.textContent = message || "未知错误";
+        var panel = $("load-error");
+        if (panel) panel.hidden = false;
+      }
+
+      function hideLoading() {
+        var loading = $("loading");
+        if (loading) loading.hidden = true;
+        // 便于本地排查首屏渲染耗时
+        window.__apiDocsReadyAt = window.performance ? window.performance.now() : Date.now();
+      }
+
+      function toFiniteNumber(value) {
+        if (typeof value === "number" && isFinite(value)) return value;
+        if (typeof value === "string" && value.trim() !== "") {
+          var n = Number(value);
+          if (isFinite(n)) return n;
+        }
+        return null;
+      }
+
+      function pickInfoNumber(info, keys) {
+        if (!info) return null;
+        for (var i = 0; i < keys.length; i++) {
+          var v = info[keys[i]];
+          if (Array.isArray(v)) return v.length;
+          var n = toFiniteNumber(v);
+          if (n !== null) return n;
+        }
+        return null;
+      }
+
+      function collectOperations(spec) {
+        var operations = [];
+        var paths = spec && spec.paths;
+        if (!paths || typeof paths !== "object") return operations;
+        Object.keys(paths).forEach(function (path) {
+          var item = paths[path];
+          if (!item || typeof item !== "object") return;
+          Object.keys(item).forEach(function (method) {
+            var lower = method.toLowerCase();
+            if (!METHOD_SET[lower]) return;
+            var op = item[method];
+            if (!op || typeof op !== "object") return;
+            operations.push({ path: path, method: lower, op: op });
+          });
+        });
+        return operations;
+      }
+
+      function computeStats(spec, headers) {
+        var info = (spec && spec.info) || {};
+        var operations = collectOperations(spec);
+
+        var routeCount = pickInfoNumber(info, [
+          "x-total-routes", "x-route-count", "x-routes-count",
+          "x-route-total", "x-api-count", "x-routes"
+        ]);
+        if (routeCount === null) routeCount = operations.length;
+
+        var tags = {};
+        operations.forEach(function (entry) {
+          var opTags = entry.op.tags;
+          if (!Array.isArray(opTags)) return;
+          opTags.forEach(function (tag) {
+            if (typeof tag === "string" && tag.trim()) tags[tag.trim()] = true;
+          });
+        });
+        var tagNames = Object.keys(tags);
+
+        var serviceCount = pickInfoNumber(info, [
+          "x-service-count", "x-services-count", "x-services"
+        ]);
+        if (serviceCount === null || serviceCount === 0) {
+          serviceCount = tagNames.length;
+        }
+        if (!serviceCount) {
+          // 兜底：按路径首段分组
+          var segments = {};
+          operations.forEach(function (entry) {
+            var first = entry.path.split("/").filter(Boolean)[0];
+            if (first) segments[first] = true;
+          });
+          serviceCount = Object.keys(segments).length;
+        }
+
+        var generated =
+          info["x-generated-at"] || info["x-generated-time"] || info["x-build-time"] ||
+          info.generatedAt || spec["x-generated-at"] || spec.generated ||
+          (headers && (headers.get("last-modified") || headers.get("date"))) ||
+          null;
+
+        return {
+          routes: routeCount,
+          services: serviceCount,
+          generated: generated,
+          version: info.version || null,
+          title: info.title || null
+        };
+      }
+
+      function formatTime(value) {
+        if (value === null || value === undefined || value === "") return "—";
+        var date = null;
+        if (typeof value === "number") {
+          // 兼容秒/毫秒时间戳
+          date = new Date(value < 1e12 ? value * 1000 : value);
+        } else if (typeof value === "string") {
+          var trimmed = value.trim();
+          if (/^\d+$/.test(trimmed)) {
+            var n = Number(trimmed);
+            date = new Date(n < 1e12 ? n * 1000 : n);
+          } else {
+            date = new Date(trimmed);
+          }
+        }
+        if (!date || isNaN(date.getTime())) return String(value);
+        try {
+          return date.toLocaleString("zh-CN", {
+            year: "numeric", month: "2-digit", day: "2-digit",
+            hour: "2-digit", minute: "2-digit", hour12: false
+          });
+        } catch (e) {
+          return date.toISOString();
+        }
+      }
+
+      function renderStats(spec, headers) {
+        var stats = computeStats(spec, headers);
+        setText("stat-routes", String(stats.routes));
+        setText("stat-services", String(stats.services));
+        setText("stat-generated", formatTime(stats.generated));
+        markChipDone("chip-routes");
+        markChipDone("chip-services");
+        markChipDone("chip-generated");
+
+        var routesChip = $("chip-routes");
+        if (routesChip) {
+          routesChip.title = "接口路由总数：" + stats.routes + "（按 path + method 统计）";
+        }
+        var servicesChip = $("chip-services");
+        if (servicesChip) {
+          servicesChip.title = "分组数：" + stats.services + "（按 tag 统计）";
+        }
+        var generatedChip = $("chip-generated");
+        if (generatedChip) {
+          generatedChip.title = "openapi.json 生成时间：" + formatTime(stats.generated) +
+            (stats.version ? "；OpenAPI 版本：" + stats.version : "");
+        }
+
+        if (stats.title) {
+          document.title = "山东工程职业技术大学 · Hi168 API 文档";
+        }
+      }
+
+      function scalarConfiguration() {
+        return {
+          // 中文界面
+          localization: { locale: "zh-CN" },
+          theme: "default",
+          layout: "modern",
+          darkMode: false,
+          // 默认不展开第一个 tag，避免大型文档首屏渲染过多接口
+          defaultOpenFirstTag: false,
+          defaultOpenAllTags: false,
+          // 纯离线：关闭遥测、AI Agent、MCP 与外部 Client 按钮
+          telemetry: false,
+          agent: { disabled: true },
+          mcp: { disabled: true },
+          hideClientButton: true,
+          showDeveloperTools: "never",
+          // 使用系统字体（不请求任何 Web Font）
+          withDefaultFonts: false
+        };
+      }
+
+      function mountScalar() {
+        var mount = $("scalar-mount");
+        if (!mount) {
+          showError("页面结构异常：缺少 #scalar-mount 容器。");
+          return;
+        }
+
+        var reference = document.createElement("script");
+        reference.id = "api-reference";
+        reference.setAttribute("data-url", specUrl);
+        reference.setAttribute("data-configuration", JSON.stringify(scalarConfiguration()));
+        mount.appendChild(reference);
+
+        var script = document.createElement("script");
+        script.src = scalarUrl;
+        script.async = false;
+        script.onload = function () {
+          // Scalar 在脚本加载后异步挂载，留出渲染时间再关闭加载提示
+          window.setTimeout(hideLoading, 250);
+        };
+        script.onerror = function () {
+          showError("无法加载 " + scalarUrl + "（文件缺失、损坏或被拦截）。请确认离线包完整。");
+        };
+        document.body.appendChild(script);
+      }
+
+      function fetchSpec() {
+        if (typeof fetch !== "function") {
+          showError("当前浏览器不支持 fetch，无法加载文档。请使用较新的 Chrome / Edge / Firefox。");
+          return;
+        }
+
+        fetch(specUrl, { cache: "no-store", credentials: "same-origin" })
+          .then(function (response) {
+            if (!response.ok) {
+              throw new Error(
+                "请求 " + specUrl + " 失败：HTTP " + response.status + " " + response.statusText
+              );
+            }
+            return response.text().then(function (text) {
+              return { response: response, text: text };
+            });
+          })
+          .then(function (result) {
+            var spec;
+            try {
+              spec = JSON.parse(result.text);
+            } catch (e) {
+              throw new Error("openapi.json 不是合法 JSON：" + e.message);
+            }
+            if (!spec || typeof spec !== "object") {
+              throw new Error("openapi.json 内容为空或不是对象。");
+            }
+            if (!spec.paths && !spec.webhooks) {
+              throw new Error("openapi.json 缺少 paths / webhooks 字段，可能不是 OpenAPI 文档。");
+            }
+            renderStats(spec, result.response.headers);
+            mountScalar();
+          })
+          .catch(function (error) {
+            showError(error && error.message ? error.message : String(error));
+          });
+      }
+
+      function bindErrorActions() {
+        var reload = $("btn-reload");
+        if (reload) {
+          reload.addEventListener("click", function () { window.location.reload(); });
+        }
+        var copy = $("btn-copy-path");
+        if (copy) {
+          copy.addEventListener("click", function () {
+            var absolute = new URL(specUrl, document.baseURI).href;
+            var done = function () {
+              copy.textContent = "已复制";
+              window.setTimeout(function () { copy.textContent = "复制 openapi.json 地址"; }, 1500);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(absolute).then(done, function () {
+                window.prompt("请复制以下地址：", absolute);
+              });
+            } else {
+              window.prompt("请复制以下地址：", absolute);
+            }
+          });
+        }
+      }
+
+      function init() {
+        bindErrorActions();
+        fetchSpec();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
