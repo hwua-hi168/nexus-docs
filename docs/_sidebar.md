@@ -11,18 +11,11 @@
   * [Notebook](./notebook)
   * [模型数据集](./dataset-model)
 * **内容与协作**
-  * [在线学习](./online-learning)
-  * [教学管理](./teaching-management)
+  * [在线学习（学生）](./online-learning)
+  * [教学管理（教师 / 教务）](./teaching-management)
   * [共创中心](./co-creation)
   * [社区交流](./community)
-* **学校新增功能**
-  * [考试能力画像](./school-exam-profile)
-  * [班级签到考勤](./school-attendance)
-  * [证书颁发与验真](./school-certificate)
-  * [校内支付与余额](./school-payment)
-  * [社区新增功能](./school-community)
-  * [即时通信](./school-chat)
-  * [在线判题 OJ](./school-oj)
+  * [消息中心](./chat)
 * **组织与管理**
   * [组织管理](./organization)
 * **平台信息**
